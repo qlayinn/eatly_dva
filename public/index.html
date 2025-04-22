@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <title>Eatly</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <div class="container">
+    <div class="header-row">
+      <h1 class="logo">EATLY</h1>
+      <div>
+        <div id="user-info" class="user-info"></div>
+      </div>
+    </div>
+
+    <!-- Цели -->
+    <div class="segmented-control">
+      <button class="segment active" data-goal="мозг">🧠 Мозг</button>
+      <button class="segment" data-goal="сердце">❤️ Сердце</button>
+      <button class="segment" data-goal="мышцы">💪 Мышцы</button>
+      <button class="segment" data-goal="молодость">✨ Молодость</button>
+      <button class="segment" data-goal="жкт">🌀 ЖКТ</button>
+    </div>
+
+    <!-- Кол-во дней -->
+    <div class="card stepper">
+      <label>Количество дней: <span id="days-count">1</span></label>
+      <div>
+        <button id="days-minus">−</button>
+        <button id="days-plus">+</button>
+      </div>
+    </div>
+
+    <!-- Приемов пищи -->
+    <div class="card stepper">
+      <label>Приёмов пищи в день: <span id="meals-count">3</span></label>
+      <div>
+        <button id="meals-minus">−</button>
+        <button id="meals-plus">+</button>
+      </div>
+    </div>
+
+    <!-- Кол-во человек -->
+    <div class="card stepper">
+      <label>Количество человек: <span id="people-count">1</span></label>
+      <div>
+        <button id="minus">−</button>
+        <button id="plus">+</button>
+      </div>
+    </div>
+
+    <!-- Кухня -->
+    <div class="card horizontal-select">
+      <label for="cuisine">Кухня:</label>
+      <select id="cuisine">
+        <option>Неважно</option>
+        <option>Русская</option>
+        <option>Японская</option>
+        <option>Китайская</option>
+        <option>Средиземноморская</option>
+      </select>
+    </div>
+
+    <!-- Исключения -->
+    <input type="text" id="allergies" class="card" placeholder="Исключить продукты (напр: орехи)" />
+
+    <!-- Генерация -->
+    <button id="generate" class="generate-btn">🍽 Меню + продукты (<span id="remaining">3</span>)</button>
+
+    <div id="result" class="result-box"></div>
+
+    <div id="store-buttons" style="display: none;">
+      <button onclick="searchStore('metro')">Metro</button>
+      <button onclick="searchStore('samokat')">Самокат</button>
+      <button onclick="searchStore('lenta')">Лента</button>
+    </div>
+
+    <button id="payment-button" style="display: none;" class="payment-button">
+      💎 Купить Premium (299₽/мес)
+    </button>
+
+    <div id="product-links" style="display: none;">
+      <h3>Рекомендуемые товары:</h3>
+      <ul id="products"></ul>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>

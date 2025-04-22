@@ -1,0 +1,17 @@
+{
+  "version": 2,
+  "builds": [
+    { "src": "public/**/*", "use": "@vercel/static" },
+    { "src": "api/payment/index.js", "use": "@vercel/node" },
+    { "src": "api/generate.js", "use": "@vercel/node" },
+    { "src": "api/check-subscription.js", "use": "@vercel/node" },
+    { "src": "api/webhook.js", "use": "@vercel/node" }
+  ],
+  "routes": [
+    { "src": "/api/payment", "dest": "/api/payment" },
+    { "src": "/api/generate", "dest": "/api/generate.js" },
+    { "src": "/api/check-subscription", "dest": "/api/check-subscription.js" },
+    { "src": "/api/webhook", "dest": "/api/webhook.js" },
+    { "src": "/(.*)", "dest": "/public/$1" }
+  ]
+}
