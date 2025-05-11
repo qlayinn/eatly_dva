@@ -5,6 +5,7 @@ body {
   color: #1c1c1e;
 }
 
+
 .container {
   padding: 4px 20px 12px;
   max-width: 600px;
@@ -15,6 +16,7 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  margin-bottom: 24px;
 }
 
 .user-info {
@@ -177,7 +179,7 @@ input[type="text"] {
 }
 
 #store-buttons {
-  margin-top: 20px;
+  margin-top: 9px;
   display: flex;
   gap: 10px;
 }
@@ -290,4 +292,129 @@ html, body {
   height: 100%;
   overflow-y: auto;
   overscroll-behavior-y: contain;
+}
+.pyaterochka-btn {
+  width: 100%;
+  padding: 16px;
+  margin-top: 12px;
+  background: linear-gradient(90deg, #e53935 0%, #f9a825 100%);
+  color: white;
+  font-size: 18px;
+  font-weight: 700;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(229, 57, 53, 0.35);
+  transition: background 0.3s ease;
+}
+
+.pyaterochka-btn:hover {
+  background: linear-gradient(90deg, #d32f2f 0%, #f57f17 100%);
+}
+
+#intro-logo {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1000;
+  transition: all 0.6s ease;
+}
+
+#intro-logo.animate {
+  top: 20px;
+  left: 20px; /* ← вместо right */
+  right: auto;
+  transform: none;
+}
+
+#intro-logo .logo {
+  font-size: 64px;
+  transition: font-size 0.6s ease;
+}
+
+#intro-logo.animate .logo {
+  font-size: 32px;
+}
+
+.container {
+  display: none;
+}
+
+.container.fade-in {
+  display: block;
+}
+
+.container > * {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.6s ease;
+
+}
+.hidden {
+  display: none;
+}
+
+#main-logo {
+  font-size: 32px;
+  text-align: left;
+  margin-top: 37px; /* ← Добавили отступ сверху */
+  margin-bottom: 24px;
+}
+
+.btn-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.half {
+  width: 100%;
+}
+
+.generate-btn.half {
+  background: linear-gradient(90deg, #00d283, #00a3e0);
+}
+
+.combo-btn {
+  padding: 18px;
+  font-size: 20px;
+  font-weight: 700;
+  border-radius: 20px;
+  background: linear-gradient(90deg, #fbb03b, #f44336);
+  color: white;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(255, 138, 101, 0.35);
+  transition: background 0.3s ease;
+}
+.combo-btn:hover {
+  background: linear-gradient(90deg, #ffa000, #e53935);
+}
+
+#description p {
+  margin: 12px 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #333;
+  text-align: center;
+}
+#description strong {
+  background: linear-gradient(90deg, #00c896, #007aff);
+  background-clip: text;              /* ← добавь это */
+  -webkit-background-clip: text;      /* ← у тебя уже есть */
+  -webkit-text-fill-color: transparent;
+}
+#result:empty {
+  display: none;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+}
+
+#result {
+  transition: none !important;
+  opacity: 1 !important;
+  transform: none !important;
 }

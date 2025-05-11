@@ -55,8 +55,8 @@ module.exports = async function handler(req, res) {
         modelUri: "gpt://b1gsm04jl50pqk3rc8tk/yandexgpt-lite",
         completionOptions: {
           stream: false,
-          temperature: 0.4,
-          maxTokens: 200
+          temperature: 0.95,
+          maxTokens: 100
         },
         messages: [
           { role: "user", text: prompt || "Рандомный увлекательный факт" }
